@@ -1,0 +1,1119 @@
+{
+  "intro": {
+    "zh": "CIBA（YANGDI ZHANG）的作品集：走进花房和积水长廊，推开五扇门。",
+    "ja": "CIBA（YANGDI ZHANG）のポートフォリオ。温室と水に浸かった廊下を歩いて、五つの扉を開けてください。",
+    "en": "The portfolio of CIBA (YANGDI ZHANG). Walk through a greenhouse and a flooded corridor, and open five doors."
+  },
+  "ui": {
+    "langs": {
+      "zh": "中文",
+      "ja": "日本語",
+      "en": "English"
+    },
+    "back": {
+      "zh": "返回",
+      "en": "Back",
+      "ja": "戻る"
+    },
+    "prev": {
+      "zh": "上一件",
+      "en": "Previous",
+      "ja": "前へ"
+    },
+    "next": {
+      "zh": "下一件",
+      "en": "Next",
+      "ja": "次へ"
+    },
+    "list": {
+      "zh": "作品列表",
+      "en": "Works",
+      "ja": "作品一覧"
+    },
+    "cast": {
+      "zh": "切换角色",
+      "en": "Switch character",
+      "ja": "キャラクター変更"
+    },
+    "tip": {
+      "zh": "点击地面或者 WASD 键走路",
+      "en": "Click the ground or use the WASD keys to walk",
+      "ja": "地面をクリック、または WASD キーで歩く"
+    },
+    "touch": {
+      "zh": "点击地面或点击物品",
+      "en": "Tap the ground or tap an object",
+      "ja": "地面か物をタップ"
+    },
+    "turn": {
+      "zh": "请把手机横过来",
+      "en": "Please turn your phone sideways",
+      "ja": "スマートフォンを横にしてください"
+    },
+    "flat": {
+      "zh": "先看作品列表",
+      "en": "See the list of works",
+      "ja": "作品一覧を見る"
+    },
+    "on": {
+      "zh": "声音：开",
+      "en": "Sound: on",
+      "ja": "音：オン"
+    },
+    "off": {
+      "zh": "声音：关",
+      "en": "Sound: off",
+      "ja": "音：オフ"
+    },
+    "about": {
+      "zh": "关于我",
+      "en": "About",
+      "ja": "私について"
+    },
+    "exhibitions": {
+      "zh": "展览与经历",
+      "en": "Exhibitions & CV",
+      "ja": "展示と経歴"
+    },
+    "world": {
+      "zh": "可以走动的花房",
+      "en": "A greenhouse you can walk in",
+      "ja": "歩ける温室"
+    },
+    "count": {
+      "zh": "14 项练习",
+      "en": "14 studies",
+      "ja": "14 点の演習"
+    }
+  },
+  "cast": {
+    "ciba": {
+      "name": "EMIDA",
+      "note": {
+        "zh": "绿色",
+        "en": "Green",
+        "ja": "緑"
+      }
+    },
+    "emida": {
+      "name": "EMIDA",
+      "note": {
+        "zh": "蓝色",
+        "en": "Blue",
+        "ja": "青"
+      }
+    }
+  },
+  "works": {
+    "aphasia": {
+      "no": "01",
+      "next": "emida",
+      "line": {
+        "zh": "以语言{污染}为线索，探究“[疯子|aphasia-character-portrait]”这一称谓如何被{定义}。",
+        "en": "Taking linguistic {contamination} as its point of departure, the work examines how the term “[mad person|aphasia-character-portrait]” is {defined}.",
+        "ja": "言語{汚染}を手がかりに、「[狂人|aphasia-character-portrait]」という呼称がどのように{定義}されるのかを探る。"
+      },
+      "say": [
+        {
+          "zh": "玩家跟随[埃弥亣|aphasia-protagonist]进入[规则|aphasia-poster-cut]不断被{改写}的[精神世界|aphasia-crt-character-composition]，在“{正常}”与“{疯狂}”的边界上寻找出口。",
+          "en": "The player follows [Emida|aphasia-protagonist] into a [mental world|aphasia-crt-character-composition] whose [rules|aphasia-poster-cut] are continually {rewritten}, searching for a way out along the boundary between {normal} and {mad}.",
+          "ja": "プレイヤーは[埃弥亣|aphasia-protagonist]とともに、[規則|aphasia-poster-cut]が絶えず{書き換え}られる[精神世界|aphasia-crt-character-composition]へ入り、「{正常}」と「{狂気}」の境界で出口を探します。"
+        },
+        {
+          "zh": "从手机瀑布流和[场景探索|aphasia-emi-room-cut]中收集[词语|aphasia-signal-orb]，拼成{句子}，发布为世界{规则}，回应[NPC|aphasia-npc-04] 的{需求}。",
+          "en": "[Words|aphasia-signal-orb] are gathered from a phone feed and the [surrounding spaces|aphasia-emi-room-cut], assembled into {sentences}, and published as {rules} that answer the {requests} of [NPCs|aphasia-npc-04].",
+          "ja": "スマートフォンのフィードや[空間探索|aphasia-emi-room-cut]から[言葉|aphasia-signal-orb]を集め、{文}として組み立て、世界の{規則}として投稿し、[NPC|aphasia-npc-04]の{要求}に応えます。"
+        },
+        {
+          "zh": "每次{发布}也会反噬[语言|aphasia-cartridge-3-title]：用过的{词}可能在后续[对话|aphasia-character-sequence]中消失、化为{乱码}或被含混{替代}。",
+          "en": "{Publishing} also erodes [language|aphasia-cartridge-3-title]: used {words} may later disappear from [dialogue|aphasia-character-sequence], turn into {corrupted text}, or return as ambiguous {substitutes}.",
+          "ja": "{投稿}は[言語|aphasia-cartridge-3-title]を侵食し、使用した{言葉}が後の[会話|aphasia-character-sequence]から消えたり、{文字化け}したり、曖昧な{代替語}へ置き換わったりします。"
+        }
+      ],
+      "meta": {
+        "zh": "2026　Godot、Procreate　开发中",
+        "en": "2026　Godot, Procreate　In development",
+        "ja": "2026　Godot、Procreate　開発中"
+      },
+      "credit": {
+        "zh": "张扬笛（CIBA）：策划、美术、UI/UX 设计、编剧、制作人、音乐　Lotn：程序",
+        "en": "Zhang Yangdi (CIBA): planning, art, UI/UX design, writing, production, music　Lotn: programming",
+        "ja": "張揚笛（CIBA）：企画、美術、UI/UXデザイン、脚本、プロデュース、音楽　Lotn：プログラム"
+      },
+      "link": [
+        {
+          "zh": "项目仓库",
+          "en": "Repository",
+          "ja": "リポジトリ"
+        },
+        "https://github.com/zhangyangdi233-sudo/meme-game/tree/main"
+      ],
+      "pieces": [
+        "aphasia-character-portrait",
+        "aphasia-crt-character-composition",
+        "aphasia-protagonist",
+        "aphasia-npc-01",
+        "aphasia-npc-02",
+        "aphasia-npc-03",
+        "aphasia-npc-04",
+        "aphasia-npc-05",
+        "aphasia-plush",
+        "aphasia-emi-room-cut",
+        "aphasia-psx-console-cut",
+        "aphasia-crt-tv-cut",
+        "aphasia-poster-cut",
+        "aphasia-signal-orb",
+        "aphasia-character-sequence",
+        "aphasia-cartridge-3-title",
+        "aphasia-cartridge-3-geometry",
+        "aphasia-character-full"
+      ],
+      "title": {
+        "zh": "t-aph-zh",
+        "en": "t-aph-en",
+        "ja": "t-aph-ja"
+      },
+      "name": {
+        "zh": "失语症",
+        "en": "APHASIA",
+        "ja": "失語症"
+      },
+      "ink": ["#071825", "#1f7a45", "#cdeccb", "#f7fff2"]
+    },
+    "emida": {
+      "no": "02",
+      "next": "wake-up",
+      "line": {
+        "zh": "从[心理医生|emida-screen]的视角，重新思考边缘群体的存在，以及福柯所讨论的“权力”如何形成。",
+        "en": "From a [psychiatrist’s|emida-screen] perspective, the work reconsiders the existence of marginalized groups and how the “power” discussed by Foucault takes shape.",
+        "ja": "[精神科医|emida-screen]の視点から、周縁化された人々の存在と、フーコーが論じた「権力」がどのように形成されるのかを捉え直す。"
+      },
+      "say": [
+        {
+          "zh": "作品通过{玩家}与{角色}的[对话|emida-flow-1]，让{玩家}面对高压社会中的[规范|emida-check]与[压迫|emida-corridor]。",
+          "en": "Through [dialogue|emida-flow-1] between the {player} and the {character}, the {player} faces the [rules|emida-check] and [oppression|emida-corridor] of a high-pressure society.",
+          "ja": "{プレイヤー}と{キャラクター}の[対話|emida-flow-1]を通して、{プレイヤー}は高圧的な社会における[規範|emida-check]と[抑圧|emida-corridor]に向き合います。"
+        },
+        {
+          "zh": "全程三分钟，画面上只显示[一分三十秒|emida-clocks]。{玩家}在[诊断表|emida-profile]上打勾，{角色}走向另一个[结局|emida-note-2]。",
+          "en": "The game lasts three minutes, but the screen shows only [one minute thirty|emida-clocks]. When the {player} ticks the [diagnosis sheet|emida-profile], the {character} moves toward the other [ending|emida-note-2].",
+          "ja": "総プレイ時間は3分間ですが、画面上では[1分30秒|emida-clocks]しか表示されません。{プレイヤー}が[診断書|emida-profile]にチェックを入れると、{キャラクター}はもう一つの[エンディング|emida-note-2]へ進みます。"
+        },
+        {
+          "zh": "围绕“[个体性|emida-faces]”是否能够改变，{玩家}一次次替{角色}做出[选择|emida-flow-2]。",
+          "en": "Again and again the {player} makes [choices|emida-flow-2] for the {character}, asking whether [individuality|emida-faces] can change.",
+          "ja": "「[個人性|emida-faces]」が変わり得るのかをめぐり、{プレイヤー}は{キャラクター}に代わって[選択|emida-flow-2]を重ねます。"
+        }
+      ],
+      "meta": {
+        "zh": "2024　Ren'Py、Procreate",
+        "en": "2024　Ren'Py, Procreate",
+        "ja": "2024　Ren'Py、Procreate"
+      },
+      "credit": {
+        "zh": "张扬笛（CIBA）：策划、美术、剧本、音乐　黑凤梨A4：程序",
+        "en": "Zhang Yangdi (CIBA): planning, art, writing, music　黑凤梨A4: programming",
+        "ja": "張揚笛（CIBA）：企画、美術、脚本、音楽　黑凤梨A4：プログラム"
+      },
+      "link": [
+        {
+          "zh": "旧网站",
+          "en": "Previous site",
+          "ja": "旧サイト"
+        },
+        "https://readymag.website/u668535135/4450942/project3/"
+      ],
+      "pieces": [
+        "emida-cover",
+        "emida-screen",
+        "emida-profile",
+        "emida-check",
+        "emida-clocks",
+        "emida-stand-1",
+        "emida-stand-2",
+        "emida-stand-3",
+        "emida-faces",
+        "emida-early",
+        "emida-blueprint",
+        "emida-comic",
+        "emida-swirl",
+        "emida-corridor",
+        "emida-edges",
+        "emida-flow-1",
+        "emida-flow-2",
+        "emida-note-1",
+        "emida-note-2"
+      ],
+      "name": {
+        "zh": "EMIDA",
+        "en": "EMIDA",
+        "ja": "EMIDA"
+      },
+      "ink": ["#0b1a38", "#c2521c", "#f3a563", "#fff0d2"]
+    },
+    "wake-up": {
+      "no": "03",
+      "next": "escape-project",
+      "line": {
+        "zh": "一件关于[清醒|wake-man]、[重复日常|wake-clock]与城市感知的网页视觉叙事。",
+        "en": "A web-based visual essay about [awakening|wake-man], [repeated daily life|wake-clock], and the perception of a city.",
+        "ja": "[目覚め|wake-man]、[反復する日常|wake-clock]、都市の知覚を扱うウェブ・ビジュアルエッセイ。"
+      },
+      "say": [
+        {
+          "zh": "从响着的[闹钟|wake-bed]开始，",
+          "en": "It begins with a ringing [alarm|wake-bed],",
+          "ja": "鳴る[目覚まし時計|wake-bed]から始まり、"
+        },
+        {
+          "zh": "走进被水淹没的[走廊|wake-flood]，",
+          "en": "walks into a flooded [corridor|wake-flood],",
+          "ja": "水に沈んだ[廊下|wake-flood]へ入り、"
+        },
+        {
+          "zh": "在[扭曲的标题|wake-title]前停下，再醒一次。",
+          "en": "stops at a [distorted title|wake-title], and wakes up again.",
+          "ja": "[歪んだタイトル|wake-title]の前で止まり、もう一度目を覚ます。"
+        }
+      ],
+      "meta": {
+        "zh": "2023　网页",
+        "en": "2023　Web",
+        "ja": "2023　ウェブ"
+      },
+      "credit": {
+        "zh": "张扬笛 / CIBA 制作",
+        "en": "Created by Zhang Yangdi / CIBA",
+        "ja": "張揚笛 / CIBA 制作"
+      },
+      "link": [
+        {
+          "zh": "旧网站里的完整版",
+          "en": "Full version on the previous site",
+          "ja": "旧サイトの完全版"
+        },
+        "https://readymag.website/u668535135/4450942/project2/"
+      ],
+      "pieces": ["wake-bed", "wake-clock", "wake-man", "wake-flood", "wake-title", "wake-lamps"],
+      "title": {
+        "zh": "t-wake",
+        "en": "t-wake",
+        "ja": "t-wake"
+      },
+      "name": {
+        "zh": "Wake Up",
+        "en": "Wake Up",
+        "ja": "Wake Up"
+      },
+      "ink": ["#050507", "#5a1015", "#c9343a", "#f4efe6"],
+      "loop": 1
+    },
+    "escape-project": {
+      "no": "04",
+      "next": "coursework",
+      "line": {
+        "zh": "一件围绕自我意识、社会约束与“[逃离|escape-run]”命题展开的网页视觉作品。",
+        "en": "A web-based visual work about self-consciousness, social constraint, and the question of [escape|escape-run].",
+        "ja": "自己意識、社会的制約、そして「[逃げる|escape-run]」という問いを扱うウェブ・ビジュアル作品。"
+      },
+      "say": [
+        {
+          "zh": "自我意识在[社会|escape-space]中形成，",
+          "en": "Self-consciousness is formed within [society|escape-space],",
+          "ja": "自己意識は[社会|escape-space]の中で形成され、"
+        },
+        {
+          "zh": "又被社会关系[约束|escape-gate]。",
+          "en": "and constrained by social [relations|escape-gate].",
+          "ja": "同時に社会関係によって[制約|escape-gate]される。"
+        },
+        {
+          "zh": "[逃离|escape-loop]是否可能？",
+          "en": "Is [escape|escape-loop] possible?",
+          "ja": "[逃げること|escape-loop]は可能か。"
+        }
+      ],
+      "meta": {
+        "zh": "2023　网页",
+        "en": "2023　Web",
+        "ja": "2023　ウェブ"
+      },
+      "credit": {
+        "zh": "张扬笛 / CIBA",
+        "en": "Zhang Yangdi / CIBA",
+        "ja": "張揚笛 / CIBA"
+      },
+      "link": [
+        {
+          "zh": "旧网站里的完整版",
+          "en": "Full version on the previous site",
+          "ja": "旧サイトの完全版"
+        },
+        "https://readymag.website/u668535135/4450942/project1/"
+      ],
+      "pieces": [
+        "escape-space",
+        "escape-gate",
+        "escape-loop",
+        "escape-no-1",
+        "escape-no-2",
+        "escape-fall",
+        "escape-run"
+      ],
+      "title": {
+        "zh": "t-esc",
+        "en": "t-esc",
+        "ja": "t-esc"
+      },
+      "name": {
+        "zh": "Escape Project",
+        "en": "Escape Project",
+        "ja": "Escape Project"
+      },
+      "ink": ["#12063a", "#3a22d8", "#7cc8f2", "#f3efff"],
+      "loop": 1
+    },
+    "coursework": {
+      "no": "05",
+      "next": "aphasia",
+      "line": {
+        "zh": "[Blender|cw-blender-01]、[Maya|cw-maya-01] 与 [After Effects / Premiere Pro|cw-ae-pr-01] 的练习记录，共 14 项。",
+        "en": "A record of [Blender|cw-blender-01], [Maya|cw-maya-01] and [After Effects / Premiere Pro|cw-ae-pr-01] practice: 14 items.",
+        "ja": "[Blender|cw-blender-01]、[Maya|cw-maya-01]、[After Effects / Premiere Pro|cw-ae-pr-01]の演習記録、全14点。"
+      },
+      "say": [
+        {
+          "zh": "静态图像记录[造型|cw-blender-07]、[材质|cw-blender-08]、[灯光|cw-blender-03]与[环境构成|cw-blender-05]的练习；",
+          "en": "Still images record studies in [form|cw-blender-07], [material|cw-blender-08], [lighting|cw-blender-03] and [environment|cw-blender-05];",
+          "ja": "静止画は[形体|cw-blender-07]、[マテリアル|cw-blender-08]、[照明|cw-blender-03]、[環境構成|cw-blender-05]の検討を記録し、"
+        },
+        {
+          "zh": "视频补充[镜头运动|cw-blender-10]、[运动节奏|cw-ae-pr-02]和[剪辑|cw-ae-pr-01]关系。",
+          "en": "videos add [camera movement|cw-blender-10], [motion rhythm|cw-ae-pr-02] and [editing|cw-ae-pr-01].",
+          "ja": "映像は[カメラ移動|cw-blender-10]、[動きのリズム|cw-ae-pr-02]、[編集|cw-ae-pr-01]の関係を補います。"
+        }
+      ],
+      "meta": {
+        "zh": "Blender、Maya、AE、PR",
+        "en": "Blender, Maya, AE, PR",
+        "ja": "Blender、Maya、AE、PR"
+      },
+      "credit": {
+        "zh": "",
+        "en": "",
+        "ja": ""
+      },
+      "link": null,
+      "pieces": [
+        "cw-blender-08",
+        "cw-blender-03",
+        "cw-blender-10",
+        "cw-maya-01",
+        "cw-maya-02",
+        "cw-blender-04",
+        "cw-blender-05",
+        "cw-blender-06",
+        "cw-blender-02",
+        "cw-blender-01",
+        "cw-blender-07",
+        "cw-blender-09",
+        "cw-ae-pr-01",
+        "cw-ae-pr-02"
+      ],
+      "name": {
+        "zh": "大学课题",
+        "en": "Coursework",
+        "ja": "大学課題"
+      },
+      "ink": ["#0a1a6e", "#1a4fd6", "#a9c0ff", "#ffffff"]
+    }
+  },
+  "pieces": {
+    "aphasia-character-portrait": {
+      "w": 1300,
+      "h": 1300,
+      "cap": {
+        "zh": "埃弥亣，近景",
+        "en": "Emida, close-up",
+        "ja": "埃弥亣、近景"
+      }
+    },
+    "aphasia-crt-character-composition": {
+      "w": 1600,
+      "h": 1118,
+      "cap": {
+        "zh": "屏幕里的人",
+        "en": "The person on the screen",
+        "ja": "画面の中の人"
+      }
+    },
+    "aphasia-protagonist": {
+      "w": 602,
+      "h": 1500,
+      "cap": {
+        "zh": "埃弥亣，全身设定",
+        "en": "Emida, full design",
+        "ja": "埃弥亣、全身設定"
+      },
+      "cut": 1
+    },
+    "aphasia-plush": {
+      "w": 868,
+      "h": 1100,
+      "cap": {
+        "zh": "缝线布偶",
+        "en": "Stitched plush",
+        "ja": "縫い目のぬいぐるみ"
+      },
+      "cut": 1
+    },
+    "aphasia-character-full": {
+      "w": 445,
+      "h": 1300,
+      "cap": {
+        "zh": "主角，全身",
+        "en": "Protagonist, full figure",
+        "ja": "主人公、全身"
+      },
+      "cut": 1
+    },
+    "aphasia-character-sequence": {
+      "w": 640,
+      "h": 360,
+      "cap": {
+        "zh": "五个朝向",
+        "en": "Five directions",
+        "ja": "五つの向き"
+      }
+    },
+    "aphasia-signal-orb": {
+      "w": 640,
+      "h": 360,
+      "cap": {
+        "zh": "球与信号",
+        "en": "Orb and signal",
+        "ja": "球と信号"
+      }
+    },
+    "aphasia-cartridge-3-title": {
+      "w": 1300,
+      "h": 908,
+      "cap": {
+        "zh": "卡带 3：标题",
+        "en": "Cartridge 3: title",
+        "ja": "カートリッジ3：タイトル"
+      }
+    },
+    "aphasia-cartridge-3-geometry": {
+      "w": 1300,
+      "h": 908,
+      "cap": {
+        "zh": "卡带 3：几何",
+        "en": "Cartridge 3: geometry",
+        "ja": "カートリッジ3：幾何"
+      }
+    },
+    "aphasia-emi-room-cut": {
+      "w": 470,
+      "h": 505,
+      "cap": {
+        "zh": "EMI 的房间",
+        "en": "EMI’s room",
+        "ja": "EMIの部屋"
+      },
+      "cut": 1
+    },
+    "aphasia-psx-console-cut": {
+      "w": 546,
+      "h": 506,
+      "cap": {
+        "zh": "游戏主机",
+        "en": "Game console",
+        "ja": "ゲーム機"
+      },
+      "cut": 1
+    },
+    "aphasia-poster-cut": {
+      "w": 342,
+      "h": 489,
+      "cap": {
+        "zh": "墙上的规则",
+        "en": "The rules on the wall",
+        "ja": "壁の規則"
+      },
+      "cut": 1
+    },
+    "aphasia-crt-tv-cut": {
+      "w": 440,
+      "h": 494,
+      "cap": {
+        "zh": "电视机",
+        "en": "Television",
+        "ja": "テレビ"
+      },
+      "cut": 1
+    },
+    "aphasia-npc-01": {
+      "w": 532,
+      "h": 1400,
+      "cap": {
+        "zh": "NPC 01",
+        "en": "NPC 01",
+        "ja": "NPC 01"
+      },
+      "cut": 1
+    },
+    "aphasia-npc-02": {
+      "w": 540,
+      "h": 1400,
+      "cap": {
+        "zh": "NPC 02",
+        "en": "NPC 02",
+        "ja": "NPC 02"
+      },
+      "cut": 1
+    },
+    "aphasia-npc-03": {
+      "w": 466,
+      "h": 1400,
+      "cap": {
+        "zh": "NPC 03",
+        "en": "NPC 03",
+        "ja": "NPC 03"
+      },
+      "cut": 1
+    },
+    "aphasia-npc-04": {
+      "w": 506,
+      "h": 1400,
+      "cap": {
+        "zh": "NPC 04",
+        "en": "NPC 04",
+        "ja": "NPC 04"
+      },
+      "cut": 1
+    },
+    "aphasia-npc-05": {
+      "w": 460,
+      "h": 1400,
+      "cap": {
+        "zh": "NPC 05",
+        "en": "NPC 05",
+        "ja": "NPC 05"
+      },
+      "cut": 1
+    },
+    "emida-cover": {
+      "w": 1074,
+      "h": 1520,
+      "cap": {
+        "zh": "主视觉",
+        "en": "Key visual",
+        "ja": "メインビジュアル"
+      }
+    },
+    "emida-gameplay": {
+      "w": 1074,
+      "h": 1520,
+      "cap": {
+        "zh": "玩法",
+        "en": "How to play",
+        "ja": "遊び方"
+      }
+    },
+    "emida-system": {
+      "w": 1074,
+      "h": 1520,
+      "cap": {
+        "zh": "设定",
+        "en": "Game design",
+        "ja": "設定"
+      }
+    },
+    "emida-endings": {
+      "w": 1074,
+      "h": 1520,
+      "cap": {
+        "zh": "结局与角色",
+        "en": "Endings and character",
+        "ja": "エンディングとキャラクター"
+      }
+    },
+    "emida-screen": {
+      "w": 727,
+      "h": 466,
+      "cap": {
+        "zh": "游戏画面",
+        "en": "Game screen",
+        "ja": "ゲーム画面"
+      }
+    },
+    "emida-profile": {
+      "w": 298,
+      "h": 278,
+      "cap": {
+        "zh": "患者基本情况",
+        "en": "Patient profile",
+        "ja": "患者基本情報"
+      },
+      "cut": 1
+    },
+    "emida-check": {
+      "w": 267,
+      "h": 246,
+      "cap": {
+        "zh": "诊断表",
+        "en": "Diagnosis sheet",
+        "ja": "確診表"
+      },
+      "cut": 1
+    },
+    "emida-clocks": {
+      "w": 70,
+      "h": 332,
+      "cap": {
+        "zh": "钟：每三十秒转一次",
+        "en": "The clock turns every thirty seconds",
+        "ja": "30秒ごとに回る時計"
+      }
+    },
+    "emida-edges": {
+      "w": 259,
+      "h": 540,
+      "cap": {
+        "zh": "画面两侧随情绪变化的手绘线",
+        "en": "Hand-drawn edges that follow the mood",
+        "ja": "感情に応じて変わる手描きの線"
+      }
+    },
+    "emida-blueprint": {
+      "w": 484,
+      "h": 272,
+      "cap": {
+        "zh": "心理状态画面 一",
+        "en": "Mental image 1",
+        "ja": "心理描写 1"
+      }
+    },
+    "emida-comic": {
+      "w": 478,
+      "h": 268,
+      "cap": {
+        "zh": "心理状态画面 二",
+        "en": "Mental image 2",
+        "ja": "心理描写 2"
+      }
+    },
+    "emida-swirl": {
+      "w": 489,
+      "h": 273,
+      "cap": {
+        "zh": "心理状态画面 三",
+        "en": "Mental image 3",
+        "ja": "心理描写 3"
+      }
+    },
+    "emida-corridor": {
+      "w": 483,
+      "h": 273,
+      "cap": {
+        "zh": "心理状态画面 四",
+        "en": "Mental image 4",
+        "ja": "心理描写 4"
+      }
+    },
+    "emida-flow-1": {
+      "w": 334,
+      "h": 478,
+      "cap": {
+        "zh": "对话分支图",
+        "en": "Dialogue branches",
+        "ja": "会話の分岐図"
+      }
+    },
+    "emida-flow-2": {
+      "w": 337,
+      "h": 481,
+      "cap": {
+        "zh": "对话分支图，红色是删掉的部分",
+        "en": "Dialogue branches; the red parts were cut",
+        "ja": "会話の分岐図。赤は削除した部分"
+      }
+    },
+    "emida-note-1": {
+      "w": 475,
+      "h": 331,
+      "cap": {
+        "zh": "结局一的笔记",
+        "en": "Notes for ending 1",
+        "ja": "エンディング1のノート"
+      }
+    },
+    "emida-note-2": {
+      "w": 469,
+      "h": 328,
+      "cap": {
+        "zh": "结局二的笔记",
+        "en": "Notes for ending 2",
+        "ja": "エンディング2のノート"
+      }
+    },
+    "emida-faces": {
+      "w": 321,
+      "h": 253,
+      "cap": {
+        "zh": "表情设定",
+        "en": "Expressions",
+        "ja": "表情の設定"
+      }
+    },
+    "emida-early": {
+      "w": 285,
+      "h": 285,
+      "cap": {
+        "zh": "初期设定",
+        "en": "Early design",
+        "ja": "初期設定"
+      }
+    },
+    "emida-stand-1": {
+      "w": 229,
+      "h": 424,
+      "cap": {
+        "zh": "主人公设定",
+        "en": "Protagonist design",
+        "ja": "主人公デザイン"
+      },
+      "cut": 1
+    },
+    "emida-stand-2": {
+      "w": 214,
+      "h": 426,
+      "cap": {
+        "zh": "主人公设定",
+        "en": "Protagonist design",
+        "ja": "主人公デザイン"
+      },
+      "cut": 1
+    },
+    "emida-stand-3": {
+      "w": 205,
+      "h": 436,
+      "cap": {
+        "zh": "主人公设定",
+        "en": "Protagonist design",
+        "ja": "主人公デザイン"
+      },
+      "cut": 1
+    },
+    "wake-bed": {
+      "w": 1024,
+      "h": 1090,
+      "cap": {
+        "zh": "床与闹钟",
+        "en": "Bed and alarm",
+        "ja": "ベッドと目覚まし時計"
+      }
+    },
+    "wake-clock": {
+      "w": 334,
+      "h": 311,
+      "cap": {
+        "zh": "闹钟",
+        "en": "Alarm clock",
+        "ja": "目覚まし時計"
+      },
+      "cut": 1
+    },
+    "wake-man": {
+      "w": 465,
+      "h": 374,
+      "cap": {
+        "zh": "醒来的人",
+        "en": "The one who wakes",
+        "ja": "目を覚ます人"
+      },
+      "cut": 1
+    },
+    "wake-flood": {
+      "w": 1900,
+      "h": 1343,
+      "cap": {
+        "zh": "积水走廊",
+        "en": "Flooded corridor",
+        "ja": "水に沈んだ廊下"
+      }
+    },
+    "wake-title": {
+      "w": 1004,
+      "h": 623,
+      "cap": {
+        "zh": "扭曲的标题",
+        "en": "Distorted title",
+        "ja": "歪んだタイトル"
+      }
+    },
+    "wake-lamps": {
+      "w": 737,
+      "h": 477,
+      "cap": {
+        "zh": "走廊的灯",
+        "en": "Corridor lights",
+        "ja": "廊下の灯り"
+      }
+    },
+    "escape-space": {
+      "w": 1508,
+      "h": 1066,
+      "cap": {
+        "zh": "网格空间",
+        "en": "Gridded room",
+        "ja": "グリッド状の空間"
+      }
+    },
+    "escape-gate": {
+      "w": 1700,
+      "h": 944,
+      "cap": {
+        "zh": "门",
+        "en": "Threshold",
+        "ja": "入口"
+      }
+    },
+    "escape-loop": {
+      "w": 1700,
+      "h": 956,
+      "cap": {
+        "zh": "循环",
+        "en": "Loop",
+        "ja": "循環"
+      }
+    },
+    "escape-no-1": {
+      "w": 305,
+      "h": 304,
+      "cap": {
+        "zh": "禁止标志",
+        "en": "No-entry sign",
+        "ja": "禁止の標識"
+      },
+      "cut": 1
+    },
+    "escape-no-2": {
+      "w": 305,
+      "h": 304,
+      "cap": {
+        "zh": "禁止标志",
+        "en": "No-entry sign",
+        "ja": "禁止の標識"
+      },
+      "cut": 1
+    },
+    "escape-fall": {
+      "w": 267,
+      "h": 118,
+      "cap": {
+        "zh": "跌倒的人形",
+        "en": "A figure falling",
+        "ja": "転ぶ人型"
+      }
+    },
+    "escape-run": {
+      "w": 329,
+      "h": 490,
+      "cap": {
+        "zh": "奔跑的人形",
+        "en": "A figure running",
+        "ja": "走る人型"
+      }
+    },
+    "cw-blender-01": {
+      "w": 1440,
+      "h": 810,
+      "cap": {
+        "zh": "Blender 物体、材质与灯光组合练习。",
+        "en": "Blender object, material, and lighting study.",
+        "ja": "Blenderによるオブジェクト、マテリアル、照明の組み合わせ練習。"
+      },
+      "file": "blender-01-object-study.png"
+    },
+    "cw-blender-02": {
+      "w": 1440,
+      "h": 810,
+      "cap": {
+        "zh": "Blender 角色、形体与配色练习。",
+        "en": "Blender character, form, and colour study.",
+        "ja": "Blenderによるキャラクター、形体、配色の練習。"
+      },
+      "file": "blender-02-character-render.jpg"
+    },
+    "cw-blender-03": {
+      "w": 1440,
+      "h": 810,
+      "cap": {
+        "zh": "Blender 环境、反射与红色灯光练习。",
+        "en": "Blender environment, reflection, and red-light study.",
+        "ja": "Blenderによる環境、反射、赤色照明の練習。"
+      },
+      "file": "blender-03-red-corridor.jpg"
+    },
+    "cw-blender-04": {
+      "w": 1440,
+      "h": 810,
+      "cap": {
+        "zh": "Blender 建筑形体与图像构成练习。",
+        "en": "Blender architectural-form and image-composition study.",
+        "ja": "Blenderによる建築形体とイメージ構成の練習。"
+      },
+      "file": "blender-04-house-study.png"
+    },
+    "cw-blender-05": {
+      "w": 1351,
+      "h": 1174,
+      "cap": {
+        "zh": "Blender 低多边形植物与投影练习。",
+        "en": "Blender low-poly plant and shadow study.",
+        "ja": "Blenderによる低ポリゴン植物と投影の練習。"
+      },
+      "file": "blender-05-low-poly-garden.png"
+    },
+    "cw-blender-06": {
+      "w": 1440,
+      "h": 867,
+      "cap": {
+        "zh": "Blender 渲染与平面图式组合练习。",
+        "en": "Blender render combined with a graphic diagram study.",
+        "ja": "Blenderレンダーと平面図式を組み合わせた練習。"
+      },
+      "file": "blender-06-week06-composition.png"
+    },
+    "cw-blender-07": {
+      "w": 800,
+      "h": 632,
+      "cap": {
+        "zh": "Blender 建模过程画面。",
+        "en": "Blender modelling-process view.",
+        "ja": "Blenderのモデリング工程画面。"
+      },
+      "file": "blender-07-modeling-process.jpg"
+    },
+    "cw-blender-08": {
+      "w": 1440,
+      "h": 801,
+      "cap": {
+        "zh": "红色走廊场景的 Blender 节点与工作区记录。",
+        "en": "Blender nodes and workspace record for the red corridor scene.",
+        "ja": "赤い廊下シーンのBlenderノードと作業画面の記録。"
+      },
+      "file": "blender-08-node-workspace.jpg"
+    },
+    "cw-blender-09": {
+      "w": 480,
+      "h": 270,
+      "cap": {
+        "zh": "Blender 动画练习 01。",
+        "en": "Blender animation study 01.",
+        "ja": "Blenderアニメーション練習 01。"
+      },
+      "file": "blender-09-motion.mp4",
+      "still": "cw-blender-09-still",
+      "video": 1
+    },
+    "cw-blender-10": {
+      "w": 480,
+      "h": 272,
+      "cap": {
+        "zh": "红色走廊场景的 Blender 动画练习。",
+        "en": "Blender animation study for the red corridor scene.",
+        "ja": "赤い廊下シーンのBlenderアニメーション練習。"
+      },
+      "file": "blender-10-motion.mp4",
+      "still": "cw-blender-10-still",
+      "video": 1
+    },
+    "cw-maya-01": {
+      "w": 960,
+      "h": 540,
+      "cap": {
+        "zh": "Maya 拱顶、柱体与建筑空间练习。",
+        "en": "Maya vault, column, and architectural-space study.",
+        "ja": "Mayaによるヴォールト、柱、建築空間の練習。"
+      },
+      "file": "maya-01-architecture-still.png"
+    },
+    "cw-maya-02": {
+      "w": 480,
+      "h": 270,
+      "cap": {
+        "zh": "Maya 建筑环境动画练习。",
+        "en": "Maya architectural-environment animation study.",
+        "ja": "Mayaによる建築環境アニメーション練習。"
+      },
+      "file": "maya-02-architecture-motion.mp4",
+      "still": "cw-maya-02-still",
+      "video": 1
+    },
+    "cw-ae-pr-01": {
+      "w": 480,
+      "h": 270,
+      "cap": {
+        "zh": "After Effects / Premiere Pro 动态图形与剪辑练习 01。",
+        "en": "After Effects / Premiere Pro motion and editing study 01.",
+        "ja": "After Effects／Premiere Proによるモーションと編集の練習 01。"
+      },
+      "file": "ae-pr-01-edit.mp4",
+      "still": "cw-ae-pr-01-still",
+      "video": 1
+    },
+    "cw-ae-pr-02": {
+      "w": 480,
+      "h": 270,
+      "cap": {
+        "zh": "After Effects / Premiere Pro 动态图形与剪辑练习 02。",
+        "en": "After Effects / Premiere Pro motion and editing study 02.",
+        "ja": "After Effects／Premiere Proによるモーションと編集の練習 02。"
+      },
+      "file": "ae-pr-02-edit.mp4",
+      "still": "cw-ae-pr-02-still",
+      "video": 1
+    }
+  },
+  "about": {
+    "zh": [
+      "CIBA 目前以游戏为中心创作媒体艺术，未来希望探索结合多种媒介的实验性作品。",
+      "目前仍在大学学习，对媒体艺术中的音乐、影像、动画与游戏有浓厚兴趣。"
+    ],
+    "en": [
+      "CIBA currently creates media art centred on games and hopes to explore experimental works combining multiple media.",
+      "Currently studying at university, CIBA has a strong interest in music, moving image, animation, and games within media art."
+    ],
+    "ja": [
+      "CIBAは現在、ゲームを中心にメディアアートを制作し、今後は複数のメディアを組み合わせた実験的な作品を探求したいと考えています。",
+      "現在は大学で学びながら、メディアアートにおける音楽、映像、アニメーション、ゲームに強い関心を持っています。"
+    ]
+  },
+  "cv": {
+    "zh": [
+      "2026– APHASIA / 失语症，Godot 游戏（开发中）",
+      "2024 EMIDA，Ren'Py 视觉小说",
+      "2023 Wake Up，网页视觉随笔",
+      "2023 Escape Project，网页视觉作品",
+      "大学课题，Blender / Maya / AE / PR 练习记录"
+    ],
+    "en": [
+      "2026– APHASIA, Godot game (in development)",
+      "2024 EMIDA, Ren'Py visual novel",
+      "2023 Wake Up, web-based visual essay",
+      "2023 Escape Project, web-based visual work",
+      "University Coursework, Blender / Maya / AE / PR practice record"
+    ],
+    "ja": [
+      "2026– APHASIA / 失語症、Godotゲーム（開発中）",
+      "2024 EMIDA、Ren'Pyビジュアルノベル",
+      "2023 Wake Up、ウェブ・ビジュアルエッセイ",
+      "2023 Escape Project、ウェブ・ビジュアル作品",
+      "大学課題、Blender / Maya / AE / PR演習記録"
+    ]
+  },
+  "github": "https://github.com/zhangyangdi233-sudo"
+}

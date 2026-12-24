@@ -1,0 +1,22 @@
+---
+// 旧网站的网址都转到新网页里对应的地方，发出去的旧链接不会失效
+export const getStaticPaths = () => {
+  const works = { 'x-wheel': 'aphasia', emida: 'emida', 'wake-up': 'wake-up', 'escape-project': 'escape-project', 'university-coursework': 'coursework' };
+  const old = [['about', ''], ['works', ''], ...Object.entries(works).map(([slug, key]) => [`works/${slug}`, `#${key}`])];
+  return ['zh', 'ja', 'en'].flatMap((lang) => old.map(([from, to]) => ({ params: { lang, old: from }, props: { to: `/${lang}/${to}` } })));
+};
+const { to } = Astro.props;
+---
+
+<!doctype html>
+<html lang={Astro.params.lang} style="background: #0b3a22">
+  <head>
+    <meta charset="utf-8" />
+    <title>CIBA — YANGDI ZHANG</title>
+    <meta http-equiv="refresh" content={`0;url=${to}`} />
+    <link rel="canonical" href={new URL(to, Astro.site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline define:vars={{ to }}>location.replace(to);</script>
+  </head>
+  <body><a href={to} style="color: #0b3a22">CIBA</a></body>
+</html>

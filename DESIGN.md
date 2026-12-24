@@ -1,3 +1,5 @@
+> 这份说明写的是 2026 年 12 月以前的旧网站。现在的网站见 [README.md](README.md)。
+
 # CIBA design contract
 
 ## Direction

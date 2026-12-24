@@ -1,0 +1,55 @@
+---
+// 整个网站只有这一页：/ 跟着浏览器的语言，/zh/ /ja/ /en/ 固定语言。素材在 public 的 a（模型）、m（图）、v（影片）里
+import D from '../site/content.json';
+
+export const getStaticPaths = () => [undefined, 'zh', 'ja', 'en'].map((lang) => ({ params: { lang } }));
+
+const { lang } = Astro.params, l = (lang ?? 'en') as 'zh' | 'ja' | 'en', tags = { zh: 'zh-Hans', ja: 'ja', en: 'en' };
+const plain = (s: string) => s.replace(/\[([^|\]]+)\|[^\]]*\]/g, '$1').replace(/[{}]/g, '');
+const at = (path: string) => new URL(path, Astro.site).href;
+const fonts = 'https://fonts.googleapis.com/css2?family=BBH+Sans+Bogle&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Serif+SC:wght@700&family=Noto+Serif+JP:wght@700&family=WDXL+Lubrifont+SC&family=WDXL+Lubrifont+JP+N&display=swap';
+---
+
+<!doctype html>
+<html lang={tags[l]}>
+  <head>
+    <meta charset="utf-8" />
+    <title>CIBA — YANGDI ZHANG</title>
+    <meta name="description" content={D.intro[l]} />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b3a22" />
+    <meta property="og:title" content="CIBA — YANGDI ZHANG" />
+    <meta property="og:description" content={D.intro[l]} />
+    <meta property="og:image" content={at('/og.jpg')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={at(lang ? `/${lang}/` : '/')} />
+    {Object.entries(tags).map(([path, tag]) => <link rel="alternate" hreflang={tag} href={at(`/${path}/`)} />)}
+    <link rel="alternate" hreflang="x-default" href={at('/')} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href={fonts} />
+    <style is:inline>
+      html, body { height: 100%; margin: 0; background: #0b3a22; overflow: hidden; overscroll-behavior: none }
+      #ciba { position: fixed; inset: 0; color: #f7fff2; background: radial-gradient(circle, #1f7a45 38%, #0000 42%) 0 0/7px 7px, #071825 }
+      #ciba > h1 img { position: absolute; left: 4vh; bottom: 4vh; height: 30vh }
+      .plain { position: absolute; inset: 0 0 38vh; overflow: auto; padding: 24px; font: 16px/1.6 sans-serif; background: #071825 }
+      .plain a { color: inherit }
+    </style>
+  </head>
+  <body>
+    <div id="ciba" data-base="/" data-lang={lang}>
+      <h1><img src="/m/name.webp" alt="CIBA — YANGDI ZHANG" /></h1>
+      <noscript>
+        <div class="plain">
+          <p>这个网页要打开 JavaScript 才能走动。Please turn on JavaScript. JavaScript を有効にしてください。</p>
+          {D.about[l].map((line) => <p>{line}</p>)}
+          <dl>{Object.values(D.works).map((w) => <><dt>{w.no} {w.name[l]}</dt><dd>{plain(w.line[l])}</dd></>)}</dl>
+          <p><a href={D.github}>GitHub</a></p>
+        </div>
+      </noscript>
+    </div>
+    <script>
+      import '../site/main.js';
+    </script>
+  </body>
+</html>

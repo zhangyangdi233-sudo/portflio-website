@@ -43,3 +43,5 @@ figma-export/sync/capture-dimensions-*.json
 figma-export/sync/capture-tabs.json
 figma-export/sync/supplemental-captures.json
 figma-export/sync/supplemental-tabs.json
+tests/out/
+tests/tmp/
