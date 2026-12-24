@@ -301,15 +301,16 @@ export class Site {
     p.leave = (q) => grow(q, 0.7, true);
     return p;
   }
+  /** 走近的东西：名字，下面一句「按 E 进入」；手机上点一下就行，不写 */
   label(s) {
-    const w = D.works[s.key === 'emida-cover' ? 'emida' : s.key];
+    const w = D.works[s.key === 'emida-cover' ? 'emida' : s.key],
+      [a, b] = this.t(s.kind === 'door' ? 'enter' : 'see').split('E');
     this.near.replaceChildren(
       w
         ? h('span', w === D.works.emida ? 'emida' : s.key, title(w, this.lang, this.url, 'b'))
         : h('b', '', UI[s.key] ? this.t(s.key) : D.pieces[s.key].cap[this.lang]),
-      ...(this.shown > 1 || coarse.matches || this.P.goal ? [] : [h('kbd', '', 'E')]),
+      ...(coarse.matches ? [] : [h('p', 'key', a, h('kbd', '', 'E'), b)]),
     );
-    this.shown = (this.shown || 0) + 1;
   }
   /** 作品名跟着门走；雾林里的字看她走到哪 */
   frame() {
@@ -317,6 +318,7 @@ export class Site {
       on = spot && !P.busy;
     if (!this.sheet.hidden || this.turn.firstChild) P.quiet = 0;
     near.classList.toggle('on', !!on);
+    near.classList.toggle('going', !!P.goal);
     const z = P.sc.name === 'wood' && !P.busy ? P.pos[1] : 99;
     for (const [e, a, b] of this.parts) {
       const now = z < a && z > b;
@@ -325,8 +327,9 @@ export class Site {
     }
     if (on) {
       const [x, y] = P.px(spot.top),
-        w = near.offsetWidth / 2 + 12;
-      near.style.transform = `translate(${min(P.W - w, max(w, x)).toFixed(1)}px,${max(60, y).toFixed(1)}px) translate(-50%,-100%)`;
+        w = near.offsetWidth / 2 + 12,
+        t = near.offsetHeight + 66;
+      near.style.transform = `translate(${min(P.W - w, max(w, x)).toFixed(1)}px,${max(t, y).toFixed(1)}px) translate(-50%,-100%)`;
     }
   }
   /** 名字：一张印好的图，开场先亮出来，再立在人物身后的同一个地方 */
@@ -456,6 +459,7 @@ export class Site {
           const b = button('', UI.langs[l], () => {
             this.lang = l;
             this.draw();
+            if (this.spot) this.label(this.spot);
             this.menu('works');
           });
           b.ariaPressed = l === this.lang;

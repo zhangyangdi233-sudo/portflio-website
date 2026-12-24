@@ -167,7 +167,10 @@ const G = {
       [...names].every((n) => n === '关于我'),
       [...names],
     );
-    ok('书上是关于我', $('.book')?.innerText.includes('CIBA') && !/@/.test($('.book').innerText));
+    ok(
+      '书上是关于我',
+      $('.book')?.innerText.includes('CIBA') && $('.book').innerText.includes(D.mail),
+    );
     ok('看书时只有返回', !S.back.hidden && S.bar.hidden);
     ok('抓书有纸声', log.includes('page'));
     await shot('walk-book');
@@ -247,6 +250,151 @@ const G = {
     ok('走到尽头的光回到花房', await until(() => P.pos[1] > -8 && !P.busy, 12000), P.pos);
     await input('up', 'w');
     await shot('walk-end');
+  },
+  async leave() {
+    await site({}, 5);
+    const keys = async () => {
+      let n = 0;
+      for (const k of ['s', 'd', 'w', 'a']) {
+        const p = [...P.pos];
+        await input('down', k);
+        await wait(220);
+        await input('up', k);
+        await wait(60);
+        if (dist(p, P.pos) > 0.15) n++;
+      }
+      return n;
+    };
+    for (const [k, how, f] of [
+      ['about', '点返回', () => click(S.back)],
+      ['exhibitions', '按 W', () => input('press', 'w')],
+      ['about', '点画面', () => input('click', 120, 500)],
+    ]) {
+      P.enter(P.sc);
+      await wait(120);
+      await input('click', ...at(spot(k)));
+      ok(
+        `看${k === 'about' ? '「关于我」' : '「展览与经历」'}`,
+        await until(() => P.reading && $('.book.on'), 15000),
+      );
+      await f();
+      await until(() => !P.busy && !$('.book'));
+      const p = [...P.pos],
+        n = await keys();
+      ok(`${how}合上书，WASD 马上走得动`, n >= 3, [p, P.pos, n]);
+    }
+    for (const key of [null, 'aphasia', 'emida']) {
+      el.replaceChildren();
+      await site({ key }, 1);
+      P.sleep();
+      const bad = P.sc.spots.filter((q) => {
+        const [x, z, a = 0] = q.stand;
+        return (
+          ['u', 'd', 'l', 'r'].filter((k) => {
+            P.enter(P.sc, [x, z, a]);
+            P.keys.clear();
+            P.keys.held = null;
+            const p = [...P.pos];
+            P.keys.add(k);
+            for (let i = 0; i < 40; i++) P.step(0.033);
+            P.keys.clear();
+            return dist(p, P.pos) > 0.12;
+          }).length < 2
+        );
+      });
+      ok(
+        `${P.sc.name} 每样东西跟前都走得开`,
+        !bad.length,
+        bad.map((q) => q.key),
+      );
+    }
+  },
+  async hint() {
+    const T = {
+        zh: ['按 E 进入', '按 E 查看'],
+        ja: ['E キーで入る', 'E キーで見る'],
+        en: ['Press E to enter', 'Press E to look'],
+      },
+      key = () => S.near.querySelector('.key'),
+      seen = () =>
+        S.near.classList.contains('on') &&
+        getComputedStyle(key()).visibility === 'visible' &&
+        key().innerText.trim();
+    let n = 0;
+    for (const k of [null, 'aphasia', 'emida']) {
+      el.replaceChildren();
+      await site({ key: k }, 1);
+      P.sleep();
+      const bad = [];
+      for (const l of ['zh', 'ja', 'en']) {
+        S.lang = l;
+        S.draw();
+        for (const q of P.sc.spots.filter((q) => q.top)) {
+          P.quiet = 0;
+          P.enter(P.sc, [q.stand[0], q.stand[1], q.stand[2] || 0]);
+          for (let i = 0; i < 40; i++) P.step(0.033);
+          await Promise.all(
+            [...S.near.querySelectorAll('img')].map((m) => m.decode().catch(() => 0)),
+          );
+          P.step(0.001);
+          const b = S.near.getBoundingClientRect(),
+            t = P.near && T[l][P.near.kind === 'door' ? 0 : 1],
+            over = [S.back, S.open, S.swap]
+              .map((e) => e.getBoundingClientRect())
+              .some(
+                (r) =>
+                  r.width &&
+                  b.left < r.right &&
+                  b.right > r.left &&
+                  b.top < r.bottom &&
+                  b.bottom > r.top,
+              );
+          n++;
+          if (
+            !t ||
+            seen() !== t ||
+            over ||
+            b.left < 0 ||
+            b.top < 0 ||
+            b.right > innerWidth ||
+            b.bottom > innerHeight
+          )
+            bad.push([l, q.key, t, seen(), over, b.left, b.top]);
+        }
+      }
+      ok(`${P.sc.name} 每样东西跟前都写着按 E，三种语言，不压别的字`, !bad.length, bad.slice(0, 4));
+    }
+    ok(`出现 ${n} 次以后还在`, n > 60, n);
+    el.replaceChildren();
+    await site({}, 3);
+    const d = spot('wake-up'),
+      near = () => P.enter(P.sc, [0.9, -17.4, -1.2]);
+    near();
+    ok('走近门就写着', await until(() => seen() === T.zh[0]), S.near.innerText);
+    await click(S.open);
+    await click([...S.sheet.querySelectorAll('.set button')][1]);
+    ok(
+      '换成日语，提示马上跟着换',
+      key().innerText.trim() === T.ja[0] || S.near.textContent.includes(T.ja[0]),
+      S.near.textContent,
+    );
+    await click([...S.sheet.querySelectorAll('.set button')][0]);
+    await click(S.sheet.querySelector('.x'));
+    near();
+    await input('click', ...at(d));
+    ok(
+      '点了门、她自己走过去时不写',
+      (await until(() => !!P.goal && S.near.classList.contains('going') && !seen(), 1500)) ||
+        !!$('.view > .work'),
+      [!!P.goal, S.near.className],
+    );
+    await open();
+    await click($('.work .back'));
+    await idle();
+    ok('从作品回到门口又写着', await until(() => seen() === T.zh[0]), S.near.className);
+    await input('press', 'e');
+    ok('照着按 E，真的进去', (await open())?.classList.contains('wake-up'));
+    await shot('hint');
   },
   async link() {
     for (const [key, name] of [
@@ -389,6 +537,23 @@ const G = {
           E.map((e) => [e.scrollHeight, e.clientHeight, e.scrollWidth, e.clientWidth]),
         );
         ok(`字够大 ${l} ${k} ${f.toFixed(1)}`, f > 9.5, f);
+        if (k === 'about') {
+          const L = [...$('.book').querySelectorAll('a')],
+            [m, g] = L.map((e) => e.getBoundingClientRect()),
+            R = E[1].getBoundingClientRect();
+          ok(
+            `邮箱和 GitHub 都点得到、不挨着 ${l}`,
+            L.length === 2 &&
+              L[0].href === 'mailto:' + D.mail &&
+              !L[0].target &&
+              L.every((e) => document.elementFromPoint(...mid(e)) === e) &&
+              m.height > 43 &&
+              g.y - m.y > 43 &&
+              m.right < R.right - 8 &&
+              g.bottom <= R.bottom,
+            [m, g, R].map((r) => [r.x, r.y, r.width, r.height].map(Math.round)),
+          );
+        }
         await shot(`book-${l}-${k}-${innerWidth}`);
         P.reading();
         await until(() => !P.busy);

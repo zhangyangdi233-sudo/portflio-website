@@ -31,7 +31,7 @@ npm run build
 | 想改的东西 | 在哪里 |
 | --- | --- |
 | 三种语言的文字、作品介绍、经历 | `src/site/content.json` |
-| 书里放邮箱 | 在 `content.json` 最外层加一行 `"mail": "你的邮箱"`，不加就不显示 |
+| 「关于我」那本书里的邮箱 | `content.json` 最外层的 `"mail"`，删掉这一行就不显示 |
 | 作品图片、影片 | `public/m/`（webp）、`public/v/`（mp4），文件名就是 `content.json` 里的名字 |
 | 「切换角色」里加一个角色 | `content.json` 的 `cast` 加一行，再放进 `public/a/<名字>.json`（模型和动作）和 `public/m/cast-<名字>.webp`（头像） |
 | 场景里东西的位置、镜头 | `src/site/data.js` |

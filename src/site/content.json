@@ -45,6 +45,16 @@
       "en": "Tap the ground or tap an object",
       "ja": "地面か物をタップ"
     },
+    "enter": {
+      "zh": "按 E 进入",
+      "en": "Press E to enter",
+      "ja": "E キーで入る"
+    },
+    "see": {
+      "zh": "按 E 查看",
+      "en": "Press E to look",
+      "ja": "E キーで見る"
+    },
     "turn": {
       "zh": "请把手机横过来",
       "en": "Please turn your phone sideways",
@@ -1115,5 +1125,6 @@
       "大学課題、Blender / Maya / AE / PR演習記録"
     ]
   },
+  "mail": "mayonezu332@gmail.com",
   "github": "https://github.com/zhangyangdi233-sudo"
 }

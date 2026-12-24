@@ -770,6 +770,15 @@
 .near {
   left: 0;
   top: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+.near .key {
+  font-size: 20px;
+  line-height: 30px;
+}
+.near.going .key {
+  visibility: hidden;
 }
 .near b {
   font: 400 34px/1.1 var(--main);
@@ -784,8 +793,9 @@
   object-position: 50% 100%;
 }
 .near kbd {
-  font: 700 16px/26px var(--body);
-  width: 26px;
+  display: inline-block;
+  font: 700 18px/28px var(--body);
+  width: 28px;
   text-align: center;
   background: var(--paper);
   color: var(--ink);
@@ -796,6 +806,7 @@
   z-index: 5;
 }
 .book > div {
+  container-type: inline-size;
   box-sizing: border-box;
   color: #14281f;
   font-weight: 500;
@@ -807,6 +818,17 @@
 .book p {
   margin: 0 0 0.75em;
   text-wrap: balance;
+}
+.book p:has(a) {
+  margin: 0;
+}
+.book a {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  padding: max(0.4em, 22px - 0.8em) 0;
+  font-size: min(1em, 7.7cqw);
+  overflow-wrap: anywhere;
 }
 .sheet {
   right: max(24px, var(--r));

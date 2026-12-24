@@ -17,7 +17,11 @@ export const button = (cls, text, f) => {
   return b;
 };
 export const link = (text, href) =>
-  Object.assign(h('a', '', text), { href, target: '_blank', rel: 'noopener' });
+  Object.assign(
+    h('a', '', text),
+    { href },
+    /^http/.test(href) && { target: '_blank', rel: 'noopener' },
+  );
 export const UI = D.ui,
   TAG = { zh: 'zh-Hans', en: 'en', ja: 'ja' };
 

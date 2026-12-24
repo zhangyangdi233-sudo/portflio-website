@@ -581,11 +581,12 @@ export class Play extends Loop {
   get wet() {
     return this.y < (this.sc.wet ?? -9) - 0.05;
   }
-  free(x, z, pad = 0.16) {
+  /** 这里能不能站。me 是现在站的地方：已经贴着东西时（刚从椅子上站起来），只要不往里挤就放行 */
+  free(x, z, pad = 0.16, me) {
     const s = this.sc;
     return (
       s.free.some(([a, b, c, d]) => x > a && x < c && z > b && z < d) &&
-      !s.block.some(([a, b, r]) => hypot(x - a, z - b) < r + pad)
+      !s.block.some(([a, b, r]) => hypot(x - a, z - b) < min(r + pad, me ? gap(me, [a, b]) : 9))
     );
   }
   see(p, q) {
@@ -697,7 +698,7 @@ export class Play extends Loop {
           c = cos(r),
           s = sin(r),
           p = [x + (dir[0] * c + dir[1] * s) * v * c, z + (dir[1] * c - dir[0] * s) * v * c];
-        if (this.path.length || this.free(...p)) {
+        if (this.path.length || this.free(...p, 0.16, this.pos)) {
           this.pos = p;
           if (i) this.side = sign(r);
           break;
