@@ -10,7 +10,22 @@ export const h = (tag, cls = '', ...kids) => {
   e.append(...kids.flat());
   return e;
 };
-export const photo = (src, alt = '') => Object.assign(new Image(), { src, alt, draggable: false });
+/** 一张作品图；没下载成功会自己再试几次 */
+export const photo = (src, alt = '') => {
+  let n = 0;
+  const i = Object.assign(new Image(), {
+    alt,
+    draggable: false,
+    onerror: () => {
+      if (++n < 5)
+        setTimeout(() => {
+          i.src = src;
+        }, 500 * n);
+    },
+  });
+  i.src = src;
+  return i;
+};
 export const button = (cls, text, f) => {
   const b = h('button', cls, text);
   b.onclick = f;

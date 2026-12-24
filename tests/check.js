@@ -1,6 +1,7 @@
 // 自动检查：每组在自己的浏览器里跑，用真的鼠标、键盘、触摸
 import { Site, Doors } from '../src/site/site.js';
-import { D } from '../src/site/works.js';
+import { D, photo } from '../src/site/works.js';
+import { image } from '../src/site/gfx.js';
 import { WAY } from '../src/site/ways.js';
 import { sound } from '../src/site/sound.js';
 import { seen } from './seen.js';
@@ -403,6 +404,40 @@ const G = {
     await input('press', 'e');
     ok('照着按 E，真的进去', (await open())?.classList.contains('wake-up'));
     await shot('hint');
+  },
+  async net() {
+    const real = window.fetch,
+      hit = {},
+      t = performance.now();
+    window.fetch = (u, o) => {
+      const k = String(u).split('/').pop(),
+        n = (hit[k] = (hit[k] || 0) + 1);
+      return k === 'home.json' && n === 1
+        ? new Promise((_, no) => o.signal.addEventListener('abort', () => no(o.signal.reason)))
+        : k === 'ciba.json' && n < 3
+          ? Promise.reject(new TypeError('断了'))
+          : real(u, o);
+    };
+    await site({});
+    window.fetch = real;
+    const s = (performance.now() - t) / 1000;
+    ok(
+      '场景没有回音、角色断了两次，也能自己打开',
+      P.sc?.name === 'home' && P.me && hit['home.json'] === 2 && hit['ciba.json'] === 3 && s < 14,
+      [hit, s],
+    );
+    const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    let miss = 0;
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      ...src,
+      set(v) {
+        src.set.call(this, ++miss < 5 ? 'data:image/webp,x' : v);
+      },
+    });
+    const a = photo(url('name')),
+      b = await image(url('name')).catch(() => 0);
+    ok('图片没下载到，会再试', b.naturalWidth > 0 && (await until(() => a.naturalWidth > 0)), miss);
+    Object.defineProperty(HTMLImageElement.prototype, 'src', src);
   },
   async names() {
     for (const k of [null, 'aphasia', 'emida']) {

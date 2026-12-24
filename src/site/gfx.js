@@ -8,9 +8,28 @@ export const rgb = (h) => new T.Color(h),
   vec = (a) => new T.Vector3(...a);
 const RAW = [Int8Array, Uint8Array, Int16Array, Uint16Array, Float32Array, Uint32Array];
 
+/** 没下载成功就歇一下再试，最多五次 */
+const again = async (f) => {
+  for (let n = 1; ; n++)
+    try {
+      return await f(n);
+    } catch (e) {
+      if (n > 4) throw e;
+      await new Promise((ok) => setTimeout(ok, 500 * n));
+    }
+};
+/** 八秒没有回音就断开重来，下一次多等八秒；已经在下载的不打断 */
+const get = (url) =>
+  again(async (n) => {
+    const c = new AbortController(),
+      t = setTimeout(() => c.abort(), 8000 * n),
+      r = await fetch(url, { signal: c.signal }).finally(() => clearTimeout(t));
+    if (!r.ok) throw Error(url + ' ' + r.status);
+    return r.json();
+  });
 /** 读一个打包文件：说明 + 数组（gzip 后转成文字） */
 export async function load(url) {
-  const { gz } = await (await fetch(url)).json(),
+  const { gz } = await get(url),
     bytes = Uint8Array.from(atob(gz), (c) => c.charCodeAt(0));
   const buf = await new Response(
     new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')),
@@ -24,13 +43,16 @@ export async function load(url) {
   return head;
 }
 export const image = (src) =>
-  new Promise((ok, no) => {
-    const i = new Image();
-    i.crossOrigin = 'anonymous';
-    i.onload = () => ok(i);
-    i.onerror = no;
-    i.src = src;
-  });
+  again(
+    () =>
+      new Promise((ok, no) => {
+        const i = new Image();
+        i.crossOrigin = 'anonymous';
+        i.onload = () => ok(i);
+        i.onerror = no;
+        i.src = src;
+      }),
+  );
 export function texture(img, { repeat, smooth, mips = smooth, flip = true } = {}) {
   const t = new T.Texture(img);
   t.magFilter = smooth ? T.LinearFilter : T.NearestFilter;
