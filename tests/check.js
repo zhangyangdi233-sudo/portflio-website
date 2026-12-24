@@ -404,6 +404,50 @@ const G = {
     ok('照着按 E，真的进去', (await open())?.classList.contains('wake-up'));
     await shot('hint');
   },
+  async names() {
+    for (const k of [null, 'aphasia', 'emida']) {
+      el.replaceChildren();
+      await site({ key: k }, 1);
+      P.sleep();
+      S.moved();
+      const bad = [];
+      for (const l of ['zh', 'en']) {
+        S.lang = l;
+        S.draw();
+        for (const q of P.sc.spots.filter((q) => q.top)) {
+          P.quiet = 0;
+          P.enter(P.sc, [q.stand[0], q.stand[1], q.stand[2] || 0]);
+          for (let i = 0; i < 40; i++) P.step(0.033);
+          await Promise.all(
+            [...S.near.querySelectorAll('img')].map((m) => m.decode().catch(() => 0)),
+          );
+          P.step(0.001);
+          if (!P.near) {
+            bad.push([l, q.key, '没有名字']);
+            continue;
+          }
+          const b = S.near.getBoundingClientRect(),
+            y = P.px(P.near.top)[1],
+            C = [S.back, S.open, S.swap]
+              .map((e) => e.getBoundingClientRect())
+              .filter((r) => r.width),
+            side = (r) => b.left < r.right + 42 && b.right > r.left - 42,
+            over = C.some(
+              (r) => b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top,
+            );
+          if (
+            over ||
+            b.top < 0 ||
+            b.left < 0 ||
+            b.right > innerWidth ||
+            (b.bottom - y > 9 && !C.some(side))
+          )
+            bad.push([l, P.near.key, over, Math.round(b.top), Math.round(b.bottom - y)]);
+        }
+      }
+      ok(`${P.sc.name} 的名字不盖住东西，也不压角上的字`, !bad.length, bad.slice(0, 5));
+    }
+  },
   async link() {
     for (const [key, name] of [
       ['aphasia', 'wood'],

@@ -7,7 +7,7 @@ import { clamp } from './time.js';
 import { sound } from './sound.js';
 import { image } from './gfx.js';
 import { SCENES } from './data.js';
-const { min, max } = Math,
+const { min, max, abs } = Math,
   coarse = matchMedia('(pointer: coarse)');
 export const KEYS = Object.keys(D.works);
 /** 清空一块地方；样式只放进页面一次 */
@@ -312,7 +312,7 @@ export class Site {
       ...(coarse.matches ? [] : [h('p', 'key', a, h('kbd', '', 'E'), b)]),
     );
   }
-  /** 作品名跟着门走；雾林里的字看她走到哪 */
+  /** 名字跟着东西走，快碰到角上的字时往下让；雾林里的字看她走到哪 */
   frame() {
     const { P, near, spot } = this,
       on = spot && !P.busy;
@@ -328,8 +328,15 @@ export class Site {
     if (on) {
       const [x, y] = P.px(spot.top),
         w = near.offsetWidth / 2 + 12,
-        t = near.offsetHeight + 66;
-      near.style.transform = `translate(${min(P.W - w, max(w, x)).toFixed(1)}px,${max(t, y).toFixed(1)}px) translate(-50%,-100%)`;
+        X = min(P.W - w, max(w, x)),
+        low = max(
+          ...[this.bar, this.back].map((e) => {
+            const b = e.offsetWidth / 2;
+            return b && clamp((b + w + 30 - abs(e.offsetLeft + b - X)) / 30);
+          }),
+        ),
+        t = near.offsetHeight + 10 + 56 * low;
+      near.style.transform = `translate(${X.toFixed(1)}px,${max(t, y).toFixed(1)}px) translate(-50%,-100%)`;
     }
   }
   /** 名字：一张印好的图，开场先亮出来，再立在人物身后的同一个地方 */
