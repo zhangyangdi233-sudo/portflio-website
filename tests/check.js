@@ -281,7 +281,15 @@ const G = {
       await until(() => !P.busy && !$('.book'));
       const p = [...P.pos],
         n = await keys();
-      ok(`${how}合上书，WASD 马上走得动`, n >= 3, [p, P.pos, n]);
+      ok(`${how}合上书，WASD 四个方向都走得动`, n === 4, [p, P.pos, n]);
+      if (how === '点返回') {
+        P.enter(P.sc, [...p, P.yaw]);
+        await wait(60);
+        await input('down', 'w');
+        const y = await until(() => P.pos[1] < P.sc.block[0][1] - 0.5, 3000);
+        await input('up', 'w');
+        ok('按住 W，她绕过椅子往里走', y, P.pos);
+      }
     }
     for (const key of [null, 'aphasia', 'emida']) {
       el.replaceChildren();

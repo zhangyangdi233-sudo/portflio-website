@@ -670,6 +670,17 @@ export class Play extends Loop {
       ]);
       dir = [fx * a - fz * b, fz * a + fx * b];
       if (!a && !b) dir = null;
+      // 刚从椅子上站起来，又往椅子里走：贴着边绕过去
+      if (dir)
+        for (const [p, q, r] of this.sc.block) {
+          const d = gap([x, z], [p, q]),
+            i = (x - p) / d,
+            j = (z - q) / d;
+          if (d < r + 0.15 && i * dir[0] + j * dir[1] < 0) {
+            const s = dir[0] * j - dir[1] * i < -0.1 ? -1 : 1;
+            dir = [j * s + i * 0.4, j * 0.4 - i * s];
+          }
+        }
     } else {
       this.keys.held = null;
       while (this.path.length && gap(this.path[0], this.pos) < (this.path.length > 1 ? 0.12 : 0.02))
