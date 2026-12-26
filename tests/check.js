@@ -175,9 +175,31 @@ const G = {
     ok('看书时只有返回', !S.back.hidden && S.bar.hidden);
     ok('抓书有纸声', log.includes('page'));
     await shot('walk-book');
+    {
+      const m = s.m.matrixWorld.elements,
+        c = P.px(s.m.position),
+        hat = P.px(P.me.position.clone().setY(1.2)),
+        up = P.px(
+          s.m.position.clone().set(m[12] + m[8] * 0.1, m[13] + m[9] * 0.1, m[14] + m[10] * 0.1),
+        );
+      ok(
+        '镜头在她头顶：书对她是正的，她在书的下面',
+        up[1] < c[1] - 20 && Math.abs(up[0] - c[0]) < 8 && hat[1] > c[1] + 100,
+        [c, up, hat],
+      );
+    }
     await input('press', 'd');
     ok('方向键合上书站起来', await until(() => !P.busy && !$('.book'), 9000));
     await wait(1200);
+    {
+      const [x, y, z] = P.view(P.sc, P.pos)[0],
+        q = P.cam.position;
+      ok(
+        '合上书，镜头回到原来的固定机位',
+        P.shot.u === 0 && Math.hypot(q.x - x, q.y - y, q.z - z) < 0.03 && P.cam.up.y === 1,
+        [P.shot.u, q.toArray(), [x, y, z]],
+      );
+    }
     const s2 = spot('exhibitions'),
       far = () => {
         const [a, b] = [at(s), at(s2)];

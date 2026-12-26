@@ -31,6 +31,16 @@ const on =
   };
 const wrap = (d) => ((((d + PI) % (2 * PI)) + 2 * PI) % (2 * PI)) - PI,
   turned = (x, z, a, lx, lz) => [x + cos(a) * lx + sin(a) * lz, z - sin(a) * lx + cos(a) * lz];
+/** 两个机位之间：平时走直线；b 带着第 8 个数（最后从哪个方向看）时，绕着看的那一点转过去，先升高靠拢，画面跟着转正 */
+const glide = (a, b, u) => {
+  if (b.length < 8) return b.map((v, i) => lp(a[i], v, u));
+  const f = a[7] ?? atan2(a[0] - a[3], a[2] - a[5]),
+    k = f + (wrap(b[7] - f - PI + 0.5) + PI - 0.5) * u,
+    t = [3, 4, 5, 6].map((i) => lp(a[i], b[i], u));
+  const arm = (e, q) => (e[0] - e[3]) * sin(q) + (e[2] - e[5]) * cos(q),
+    r = lp(arm(b, b[7]), arm(a, f), (1 - u) ** 2);
+  return [t[0] + sin(k) * r, t[1] + lp(a[1] - a[4], b[1] - b[4], u), t[2] + cos(k) * r, ...t, k];
+};
 /** 地上两点隔多远 */
 const gap = ([a, b], [c, d]) => hypot(a - c, b - d);
 /** 几个点占的范围 [左, 右, 上, 下] */
@@ -83,6 +93,7 @@ function book(cover, part) {
       return m;
     }),
     leaf = sheets.pop();
+  leaf.scale.x = -1;
   g.rotation.order = 'YXZ';
   leaf.visible = false;
   g.pose = ([x, y, z], [rx, ry, rz], open, k = 1.2) => {
@@ -944,6 +955,7 @@ export class Play extends Loop {
   film(c, e) {
     c.position.set(e[0], e[1], e[2]);
     c.fov = e[6] * clamp((1.62 * this.H) / this.W, 1, 1.25);
+    c.up.set(...(e.length < 8 ? [0, 1, 0] : [-sin(e[7]), 1, -cos(e[7])]));
     c.lookAt(e[3], e[4], e[5]);
     c.aspect = this.W / this.H;
     c.updateMatrixWorld();
@@ -957,16 +969,16 @@ export class Play extends Loop {
       u = s5(h.u);
     this.eye = this.eye && dt < 1 ? this.eye.map((q, i) => lp(q, v[i], k)) : v;
     this.tone = h.tone ? tone.map((q, i) => lp(q, h.tone[i], u)) : tone;
-    this.film(this.cam, h.to ? this.eye.map((q, i) => lp(q, h.to[i], u)) : this.eye);
+    this.film(this.cam, h.to ? glide(this.eye, h.to, u) : this.eye);
   }
-  aim([p, t, f], d, o = {}) {
-    const to = [...p, ...t, f],
+  aim([p, t, ...f], d, o = {}) {
+    const to = [...p, ...t, ...f],
       u0 = this.shot.u,
       a = u0 ? this.shot.to : to,
       h = (this.shot = { ...o, u: u0, to: a });
     return this.tween(d, (u) => {
       h.u = lp(u0, 1, u);
-      h.to = a.map((v, i) => lp(v, to[i], s5(u)));
+      h.to = glide(a, to, s5(u));
     });
   }
   release(d) {
@@ -1277,18 +1289,20 @@ export class Play extends Loop {
     this.act.root = true;
     await p;
     const q = R[R.length - 1],
-      c = turned(...this.pos, this.yaw, 0, q[5] * U),
-      B = vec([c[0], q[4] * U, c[1]]),
-      tilt = 0.52,
-      N = vec([sin(ca) * sin(tilt), cos(tilt), cos(ca) * sin(tilt)]),
-      OUT = vec([sin(ca), -0.12, cos(ca)]).multiplyScalar(0.065),
-      at = B.clone().add(OUT);
-    const lean = (u) => {
-      s.m.rotation.x = lp(q[6], tilt, u);
-      s.m.position.copy(B).addScaledVector(OUT, u);
-    };
+      at = (f, y) => {
+        const [x, z] = turned(...this.pos, this.yaw, 0, f);
+        return vec([x, y, z]);
+      },
+      f = q[5] * U,
+      y = q[4] * U,
+      B = at(f, y),
+      OUT = at(f + 0.09, y),
+      lean = (u) => {
+        s.m.rotation.x = q[6] * (1 - u);
+        s.m.position.lerpVectors(B, OUT, u);
+      };
     const text = this.on.read(s.key);
-    // 翻三页；翻第三页时镜头推到书上，字才出来
+    // 坐在对面看她翻三页；翻完镜头绕到她头顶，她在画面下边，书和字都是正的。屏幕矮就凑近一点，字才够大
     const still = (clip, o) => {
         this.play(clip, o);
         this.act.root = true;
@@ -1297,25 +1311,24 @@ export class Play extends Loop {
         this.on.sound?.('page');
         still('leaf', { rate: 1.9, fade: 0.12 });
         return this.tween(0.48, (u) => s.m.turn(ss(u)));
-      };
-    await flip();
-    await flip();
-    flip().then(() => still('reading', { loop: true, fade: 0.3 }));
-    (await this.aim([at.clone().addScaledVector(N, 0.86), at, 25], 0.95, {
-      tone: [0.14, 0.85, 0.76, -0.2, 0.9, 0.4, 0],
-    }).then(
-      () => 0,
-      () => 0,
-    ),
-      this.tween(0.4, lean));
+      },
+      k = seg(this.H, 290, 720),
+      turn = calm ? 0.01 : 2;
+    for (let i = 0; i < 3; i++) await flip();
+    still('reading', { loop: true, fade: 0.3 });
+    this.tween(turn * 0.7, lean);
+    await this.aim(
+      [at(lp(0.33, 0.4, k), 1.9), at(lp(0.428, 0.348, k), y), lp(17, 25, k), ca + PI],
+      turn,
+      { tone: [0.14, 0.85, 0.76, -0.2, 0.9, 0.4, 0] },
+    );
     this.hurry = false;
-    await this.tween(0.25, () => 0);
-    const spots = [-1, 1].map((d) =>
+    const spots = [1, -1].map((d) =>
       [
-        [0, -1],
-        [d, -1],
-        [d, 1],
         [0, 1],
+        [d, 1],
+        [d, -1],
+        [0, -1],
       ].map(([x, z]) => this.px(s.m.localToWorld(vec([x * 0.165, 0.024, z * 0.115])))),
     );
     this.el.append(text.el);
@@ -1324,9 +1337,10 @@ export class Play extends Loop {
       this.reading = ok;
     });
     this.reading = null;
+    // 合上书：镜头先转回对面，她再站起来
     text.hide();
-    this.release(1.5);
-    await this.tween(0.3, (u) => lean(1 - u));
+    const back = this.release(turn);
+    await this.tween(0.7, (u) => lean(1 - u));
     text.el.remove();
     let let0 = false;
     const e = (R.length - 1) / 20,
@@ -1355,5 +1369,6 @@ export class Play extends Loop {
     await o;
     this.rest();
     this.w = 0;
+    await back;
   }
 }
